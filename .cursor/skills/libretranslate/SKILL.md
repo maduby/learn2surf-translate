@@ -11,7 +11,7 @@ description: Docker Compose setup and API usage for LibreTranslate translation s
 docker compose up -d
 ```
 
-API: **http://localhost:5000**
+API: **http://localhost:5001** (port 5001 to avoid macOS AirPlay on 5000)
 
 ## API Routes
 
@@ -70,7 +70,7 @@ In the consuming app (e.g. learn2surf-nextjs):
 
 ```env
 TRANSLATION_PROVIDER=libretranslate
-TRANSLATION_API_URL=http://localhost:5000
+TRANSLATION_API_URL=http://localhost:5001
 TRANSLATION_TIMEOUT_MS=4000
 TRANSLATION_API_KEY=             # optional, when LT_API_KEYS enabled
 CHAT_TRANSLATION_ENABLED=true
@@ -81,7 +81,7 @@ Client code: `POST` with `Content-Type: application/json` to `{TRANSLATION_API_U
 ## Docker Compose
 
 - Image: `libretranslate/libretranslate:latest`
-- Port: `5000`
+- Port: `5001` on host (mapped from container 5000)
 - Bind: `LT_HOST=0.0.0.0` (required for Docker port mapping)
 - Volume: `libretranslate_models` for model persistence
 

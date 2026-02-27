@@ -8,7 +8,9 @@ Docker Compose setup to run the [LibreTranslate](https://libretranslate.com/) AP
 docker compose up -d
 ```
 
-The API will be available at **http://localhost:5000**. First run may take a few minutes while models download.
+The API will be available at **http://localhost:5001**. (Uses 5001 to avoid macOS AirPlay Receiver on port 5000.)
+
+**First run**: LibreTranslate downloads language models on startup. With `LT_LOAD_ONLY` (en,es,fr,de,pt) this takes ~5–15 minutes. Until then, `/health` and `/translate` may return "Connection reset" — wait for the server to finish booting.
 
 ### Agent Resources
 
@@ -28,7 +30,7 @@ In your learn2surf-nextjs project, set in `.env`:
 
 ```bash
 TRANSLATION_PROVIDER=libretranslate
-TRANSLATION_API_URL=http://localhost:5000
+TRANSLATION_API_URL=http://localhost:5001
 TRANSLATION_TIMEOUT_MS=4000
 CHAT_TRANSLATION_ENABLED=true
 ```

@@ -1,6 +1,6 @@
 # LibreTranslate API Routes Reference
 
-Base URL: `http://localhost:5000` (local) or your deployed URL.
+Base URL: `http://localhost:5001` (local) or your deployed URL.
 
 ## POST /translate
 
@@ -26,7 +26,7 @@ Translate text from source to target language.
 ### Example (cURL)
 
 ```bash
-curl -X POST http://localhost:5000/translate \
+curl -X POST http://localhost:5001/translate \
   -H "Content-Type: application/json" \
   -d '{"q":"Hello","source":"en","target":"es","format":"text"}'
 ```
@@ -51,7 +51,7 @@ Array of `{ language: string, confidence?: number }`. Top result is most likely.
 ### Example (cURL)
 
 ```bash
-curl -X POST http://localhost:5000/detect \
+curl -X POST http://localhost:5001/detect \
   -H "Content-Type: application/json" \
   -d '{"q":"Bonjour le monde"}'
 ```

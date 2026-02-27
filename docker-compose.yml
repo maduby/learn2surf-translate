@@ -3,14 +3,14 @@ services:
     container_name: libretranslate
     image: libretranslate/libretranslate:latest
     ports:
-      - "5000:5000"
+      - "5001:5000"   # 5001 on host to avoid macOS AirPlay Receiver on :5000
     restart: unless-stopped
     environment:
       # Bind to all interfaces so the service is reachable from host and from other containers
       LT_HOST: "0.0.0.0"
       LT_PORT: "5000"
-      # Optional: limit loaded languages to reduce startup time and memory (comma-separated, e.g. en,es,fr,de,pt)
-      # LT_LOAD_ONLY: "en,es,fr"
+      # Limit languages to speed first boot (models download on startup). Add codes as needed.
+      LT_LOAD_ONLY: "en,es,fr,de,pt"
       # Optional: enable API keys for rate limiting when deploying publicly
       # LT_API_KEYS: "true"
       # LT_REQ_LIMIT: "100"

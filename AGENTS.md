@@ -10,7 +10,7 @@ Self-hosted LibreTranslate API for chat translation in learn2surf-nextjs. Runs v
 
 ```
 learn2surf-translate/
-├── docker-compose.yml    # LibreTranslate service on :5000
+├── docker-compose.yml    # LibreTranslate service on :5001 (host), :5000 (container)
 ├── .cursor/skills/
 │   └── libretranslate/   # Agent skill for translation setup
 ├── AGENTS.md             # This file
@@ -19,7 +19,7 @@ learn2surf-translate/
 
 ## Key Conventions
 
-1. **Port**: Always 5000. Do not change unless coordinating with client `.env`.
+1. **Port**: Host 5001 (avoids macOS AirPlay on 5000). Coordinate with client `TRANSLATION_API_URL`.
 2. **Bind**: `LT_HOST=0.0.0.0` so the service is reachable from host and other containers.
 3. **Models**: Persisted in `libretranslate_models` volume; avoid re-downloading on restart.
 4. **API shape**: LibreTranslate uses `translatedText` or `translated_text`; handle both in clients.
